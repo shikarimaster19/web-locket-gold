@@ -1,0 +1,1002 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Locket Gold • Hoàng Anh — Mở Khóa Photobooth, AI Filter & Video 60s</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'sans-serif'],
+          },
+          colors: {
+            dark: '#0A0A0A',
+            card: '#141414',
+            gold: {
+              400: '#FFD043',
+              500: '#FFB800',
+              600: '#FF8A00',
+            }
+          },
+          animation: {
+            'float': 'float 6s ease-in-out infinite',
+            'pulse-glow': 'pulseGlow 3s ease-in-out infinite',
+            'spin-slow': 'spin 8s linear infinite',
+          },
+          keyframes: {
+            float: {
+              '0%, 100%': { transform: 'translateY(0px)' },
+              '50%': { transform: 'translateY(-10px)' },
+            },
+            pulseGlow: {
+              '0%, 100%': { opacity: 0.4, transform: 'scale(1)' },
+              '50%': { opacity: 0.75, transform: 'scale(1.05)' },
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #0A0A0A;
+      color: #F5F5F7;
+      overflow-x: hidden;
+    }
+
+    /* Glassmorphism & Gold Utilities */
+    .glass-card {
+      background: rgba(24, 24, 27, 0.65);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .glass-card-gold {
+      background: linear-gradient(145deg, rgba(34, 27, 14, 0.85) 0%, rgba(18, 18, 20, 0.9) 100%);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1.5px solid rgba(255, 184, 0, 0.55);
+      box-shadow: 0 0 40px -10px rgba(255, 184, 0, 0.25);
+    }
+
+    .gold-gradient-text {
+      background: linear-gradient(135deg, #FFE27A 0%, #FFB800 50%, #FF8A00 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .gold-gradient-bg {
+      background: linear-gradient(135deg, #FFB800 0%, #FF8A00 100%);
+    }
+
+    .gold-btn-glow {
+      box-shadow: 0 8px 25px -5px rgba(255, 184, 0, 0.45);
+      transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .gold-btn-glow:hover {
+      box-shadow: 0 12px 32px -4px rgba(255, 184, 0, 0.65);
+      transform: translateY(-2px);
+    }
+
+    /* Filter visual effects inside iPhone mockup */
+    .filter-original {
+      filter: contrast(1) saturate(1);
+    }
+    .filter-anime {
+      filter: contrast(1.18) saturate(1.55) brightness(1.06) hue-rotate(-8deg);
+    }
+    .filter-vintage {
+      filter: sepia(0.38) contrast(1.12) brightness(0.95) saturate(1.2);
+    }
+    .filter-glow {
+      filter: brightness(1.12) contrast(1.08) saturate(1.25) drop-shadow(0 0 12px rgba(255, 184, 0, 0.5));
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0A0A0A;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #27272A;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #FFB800;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-amber-500/30 selection:text-amber-300">
+
+  <!-- Background Ambient Glows -->
+  <div class="fixed inset-0 pointer-events-none z-0 overflow-hidden">
+    <div class="absolute -top-32 left-1/4 w-96 h-96 bg-amber-500/15 rounded-full blur-[130px] animate-pulse-glow"></div>
+    <div class="absolute top-1/2 -right-24 w-80 h-80 bg-orange-600/10 rounded-full blur-[120px]"></div>
+    <div class="absolute bottom-0 left-10 w-96 h-96 bg-yellow-500/10 rounded-full blur-[140px]"></div>
+  </div>
+
+  <!-- 1. STICKY NAVBAR -->
+  <header class="sticky top-0 z-40 border-b border-white/10 bg-[#0A0A0A]/80 backdrop-blur-xl">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 sm:h-20 flex items-center justify-between">
+      <!-- Brand Logo -->
+      <a href="#" onclick="backToStorefront()" class="flex items-center gap-2.5 group">
+        <div class="w-10 h-10 rounded-2xl gold-gradient-bg flex items-center justify-center shadow-lg shadow-amber-500/20 group-hover:scale-105 transition-transform">
+          <!-- Custom SVG Camera/Heart Gold Icon -->
+          <svg class="w-6 h-6 text-black" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/>
+            <path d="M12 15.5c-1.8-1.3-3.5-2.7-3.5-4.4a2 2 0 0 1 3.5-1.3 2 2 0 0 1 3.5 1.3c0 1.7-1.7 3.1-3.5 4.4z" fill="currentColor"/>
+          </svg>
+        </div>
+        <div class="flex flex-col">
+          <span class="font-display font-extrabold text-lg sm:text-xl tracking-tight text-white leading-none">
+            Locket <span class="gold-gradient-text">Gold</span>
+          </span>
+          <span class="text-[10px] font-semibold text-amber-300/90 tracking-wider uppercase mt-0.5">Locket Gold • Hoàng Anh</span>
+        </div>
+      </a>
+
+      <!-- Desktop Anchor Links -->
+      <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-zinc-300">
+        <a href="#tinh-nang" onclick="backToStorefront()" class="hover:text-amber-400 transition-colors">Tính năng</a>
+        <a href="#bang-gia" onclick="backToStorefront()" class="hover:text-amber-400 transition-colors">Bảng giá</a>
+        <a href="#hoi-dap" onclick="backToStorefront()" class="hover:text-amber-400 transition-colors">Hỏi đáp</a>
+      </nav>
+
+      <!-- CTA Button -->
+      <div class="flex items-center gap-3">
+        <button type="button" onclick="openZaloDirect(event, false)" class="hidden sm:inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-[#0068FF]/20 hover:bg-[#0068FF]/35 border border-[#0068FF]/50 text-blue-300 font-display font-bold text-xs transition-all">
+          <span>LH Zalo</span>
+        </button>
+        <a href="#bang-gia" onclick="backToStorefront()" class="gold-gradient-bg text-black font-display font-bold text-xs sm:text-sm px-4 sm:px-5 py-2.5 rounded-full gold-btn-glow inline-flex items-center gap-1.5">
+          <span>Nâng cấp ngay</span>
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <path d="M5 12h14M12 5l7 7-7 7"/>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- DEDICATED ZALO ORDER / CONTACT VIEW (SHOWN WHEN USER SELECTS A PACKAGE) -->
+  <section id="zalo-order-view" class="hidden relative z-10 py-12 sm:py-20 px-4 sm:px-6 max-w-2xl mx-auto min-h-[75vh] items-center">
+    <div class="w-full glass-card-gold rounded-3xl p-6 sm:p-10 space-y-6">
+      <div class="flex items-center justify-between gap-3">
+        <button type="button" onclick="backToStorefront()" class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-zinc-300 hover:text-amber-400 transition">
+          <span>← Quay lại bảng giá</span>
+        </button>
+        <span class="text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-amber-500/15 border border-amber-400/35 text-amber-300">
+          Đặt gói qua Zalo
+        </span>
+      </div>
+
+      <div class="text-center space-y-2">
+        <div class="w-16 h-16 mx-auto rounded-2xl bg-[#0068FF] flex items-center justify-center text-white font-display font-extrabold text-xl shadow-lg shadow-blue-600/35">
+          Zalo
+        </div>
+        <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/5 border border-white/10 text-[11px] font-medium text-zinc-300">
+          <span class="text-amber-400">✓</span>
+          <span>Hỗ trợ &amp; kích hoạt trực tiếp bởi <strong class="text-white">Hoàng Anh</strong></span>
+        </div>
+        <h1 class="font-display font-extrabold text-2xl sm:text-3xl text-white">
+          Liên hệ Zalo để kích hoạt <span class="gold-gradient-text">Locket Gold</span>
+        </h1>
+        <p class="text-xs sm:text-sm text-zinc-400 max-w-md mx-auto">
+          Bấm nút <strong class="text-white">LH Zalo ngay</strong> bên dưới để mở trực tiếp ứng dụng Zalo (hỗ trợ cả Zalo gốc &amp; Zalo Morphe) và nhận kích hoạt nhanh trong vài phút.
+        </p>
+      </div>
+
+      <!-- Selected Package Summary -->
+      <div class="rounded-2xl bg-black/55 border border-amber-400/30 p-4 sm:p-5 space-y-3">
+        <div class="flex items-center justify-between text-xs sm:text-sm">
+          <span class="text-zinc-400">Gói đã chọn:</span>
+          <span id="zalo-view-pkg-name" class="font-display font-bold text-white">Gói 1 Năm</span>
+        </div>
+        <div class="flex items-center justify-between text-xs sm:text-sm">
+          <span class="text-zinc-400">Mức giá:</span>
+          <span id="zalo-view-pkg-price" class="font-display font-extrabold text-lg text-amber-400">70.000đ</span>
+        </div>
+        <div class="flex items-center justify-between text-xs sm:text-sm">
+          <span class="text-zinc-400">Quyền lợi:</span>
+          <span class="text-emerald-400 font-semibold">Full Photobooth, AI Filter &amp; Video 60s</span>
+        </div>
+      </div>
+
+      <!-- Optional Locket Link / Username Input for Quick Copy -->
+      <div class="space-y-2">
+        <label for="zalo-view-locket-input" class="block text-xs font-semibold text-zinc-300">
+          Link hoặc Username Locket của bạn (tùy chọn — tự động copy kèm đơn hàng)
+        </label>
+        <input type="text" id="zalo-view-locket-input" placeholder="VD: locket.cam/hoanganh hoặc @hoanganh" class="w-full px-4 py-3 rounded-2xl bg-black/50 border border-white/15 focus:border-amber-400 focus:outline-none text-sm text-white placeholder:text-zinc-500" />
+      </div>
+
+      <!-- Primary Direct Zalo Link CTA (NO PHONE NUMBER IN BUTTON TEXT) -->
+      <div class="space-y-2.5">
+        <button id="zalo-direct-link-btn" type="button" onclick="openZaloDirect(event, true)" class="w-full py-4 px-6 rounded-2xl bg-[#0068FF] hover:bg-[#0055D4] text-white font-display font-extrabold text-sm sm:text-base shadow-[0_12px_30px_-5px_rgba(0,104,255,0.55)] hover:-translate-y-0.5 transition-all flex items-center justify-center gap-2.5">
+          <span>LH Zalo ngay — Mở app Zalo</span>
+          <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <path d="M7 17L17 7M17 7H7M17 7v10"/>
+          </svg>
+        </button>
+
+        <div class="flex flex-wrap items-center justify-center gap-4 pt-1 text-xs text-zinc-400">
+          <a href="https://zalo.me/09649646714" target="_blank" rel="noopener noreferrer" class="underline hover:text-blue-300 transition">
+            Mở qua trình duyệt (zalo.me)
+          </a>
+          <span>•</span>
+          <button type="button" onclick="copyText(buildZaloOrderMessage(), 'Đã copy tin nhắn đặt gói!')" class="underline hover:text-amber-300 transition">
+            Copy nội dung đặt gói
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main id="main-storefront" class="relative z-10">
+    <!-- 2. HERO SECTION -->
+    <section class="pt-10 pb-16 sm:pt-16 sm:pb-24 px-4 sm:px-6 max-w-6xl mx-auto">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+        
+        <!-- Left Copy -->
+        <div class="lg:col-span-7 text-center lg:text-left space-y-6">
+          <div class="flex flex-wrap items-center justify-center lg:justify-start gap-2">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-300 text-xs sm:text-sm font-medium">
+              <span class="w-2 h-2 rounded-full bg-amber-400 animate-ping"></span>
+              <span>Bản cập nhật mới nhất • Hỗ trợ iOS &amp; Android</span>
+            </div>
+            <div class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 text-xs sm:text-sm font-medium">
+              <svg class="w-3.5 h-3.5 text-emerald-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>
+              <span>Cung cấp &amp; bảo hành trực tiếp bởi <strong class="text-white">Hoàng Anh</strong></span>
+            </div>
+          </div>
+
+          <h1 class="font-display font-extrabold text-3xl sm:text-5xl lg:text-[54px] leading-[1.15] tracking-tight text-white">
+            Mở khóa <span class="gold-gradient-text">Locket Gold</span> – Photobooth, AI Filter &amp; Quay Video 60s
+          </h1>
+
+          <p class="text-zinc-400 text-base sm:text-lg max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+            Nâng cấp trực tiếp qua <strong class="text-zinc-200">link Locket</strong>, kích hoạt siêu tốc trong <strong class="text-amber-400">3 phút</strong>, không cần mật khẩu, bảo hành trọn thời gian sử dụng.
+          </p>
+
+          <!-- Quick Trust Badges -->
+          <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3 sm:gap-5 pt-1 text-xs sm:text-sm text-zinc-300">
+            <div class="flex items-center gap-1.5 bg-white/5 px-3 py-1.5 rounded-full border border-white/10">
+              <svg class="w-4 h-4 text-emerald-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>
+              <span>Chỉ từ 20.000đ</span>
+            </div>
+            <div class="flex items-center gap-1.5 bg-white/5 px-3 py-1.5 rounded-full border border-white/10">
+              <svg class="w-4 h-4 text-emerald-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>
+              <span>Không xin mật khẩu</span>
+            </div>
+            <div class="flex items-center gap-1.5 bg-white/5 px-3 py-1.5 rounded-full border border-white/10">
+              <svg class="w-4 h-4 text-emerald-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>
+              <span>Full 100% tính năng</span>
+            </div>
+          </div>
+
+          <!-- Hero Action Buttons -->
+          <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3.5 pt-2">
+            <a href="#bang-gia" class="w-full sm:w-auto gold-gradient-bg text-black font-display font-bold text-base px-8 py-4 rounded-2xl gold-btn-glow text-center">
+              Xem Bảng Giá &amp; Nâng Cấp
+            </a>
+            <a href="#tinh-nang" class="w-full sm:w-auto glass-card hover:bg-white/10 text-white font-semibold text-base px-7 py-4 rounded-2xl transition-all text-center">
+              Khám phá tính năng
+            </a>
+          </div>
+        </div>
+
+        <!-- Right Interactive iPhone Mockup -->
+        <div class="lg:col-span-5 flex flex-col items-center">
+          <!-- Phone Frame -->
+          <div class="relative w-[300px] sm:w-[325px] rounded-[46px] bg-[#161618] p-3 border-[3px] border-zinc-700/80 shadow-[0_25px_70px_-15px_rgba(255,184,0,0.28)] animate-float">
+            <!-- Dynamic Island -->
+            <div class="absolute top-5 left-1/2 -translate-x-1/2 w-24 h-6 bg-black rounded-full z-30 flex items-center justify-end px-2.5">
+              <span class="w-2.5 h-2.5 rounded-full bg-emerald-400/80 animate-pulse"></span>
+            </div>
+
+            <!-- Phone Screen -->
+            <div class="relative bg-[#0D0D0F] rounded-[36px] overflow-hidden pt-11 pb-5 px-3.5 flex flex-col justify-between min-h-[540px]">
+              
+              <!-- Locket App Top Header -->
+              <div class="flex items-center justify-between px-1 mb-3">
+                <div class="flex items-center gap-1.5 bg-amber-500/15 border border-amber-400/40 px-2.5 py-1 rounded-full">
+                  <span class="text-xs">👑</span>
+                  <span class="text-[11px] font-display font-bold text-amber-300">GOLD ACTIVE</span>
+                </div>
+                <div class="flex items-center gap-1 bg-white/10 px-2.5 py-1 rounded-full text-[11px] font-medium text-zinc-200">
+                  <span>Bạn bè:</span>
+                  <span class="text-amber-400 font-bold">∞</span>
+                </div>
+              </div>
+
+              <!-- Dynamic Viewfinder Area -->
+              <div class="relative w-full aspect-square rounded-[28px] overflow-hidden bg-zinc-900 border border-white/10 shadow-inner">
+                
+                <!-- MODE 1: PHOTOBOOTH 4 Ô -->
+                <div id="screen-photobooth" class="w-full h-full p-2.5 bg-gradient-to-br from-amber-100 via-orange-50 to-amber-200 flex flex-col justify-between transition-all duration-300">
+                  <div class="grid grid-cols-2 gap-1.5 flex-1">
+                    <div class="relative rounded-xl overflow-hidden bg-zinc-800">
+                      <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=400&q=80" alt="Photobooth 1" class="w-full h-full object-cover" />
+                      <span class="absolute bottom-1 left-1 text-[9px] bg-black/50 text-white px-1.5 rounded">01</span>
+                    </div>
+                    <div class="relative rounded-xl overflow-hidden bg-zinc-800">
+                      <img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=400&q=80" alt="Photobooth 2" class="w-full h-full object-cover scale-x-[-1]" />
+                      <span class="absolute bottom-1 left-1 text-[9px] bg-black/50 text-white px-1.5 rounded">02</span>
+                    </div>
+                    <div class="relative rounded-xl overflow-hidden bg-zinc-800">
+                      <img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=400&q=80" alt="Photobooth 3" class="w-full h-full object-cover" />
+                      <span class="absolute bottom-1 left-1 text-[9px] bg-black/50 text-white px-1.5 rounded">03</span>
+                    </div>
+                    <div class="relative rounded-xl overflow-hidden bg-zinc-800">
+                      <img src="https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?auto=format&fit=crop&w=400&q=80" alt="Photobooth 4" class="w-full h-full object-cover" />
+                      <span class="absolute bottom-1 left-1 text-[9px] bg-black/50 text-white px-1.5 rounded">04</span>
+                    </div>
+                  </div>
+                  <div class="pt-1.5 flex items-center justify-between px-1 text-zinc-900">
+                    <span class="font-display font-extrabold text-[10px] tracking-widest uppercase">LOCKET BOOTH • Y2K</span>
+                    <span class="text-[10px] font-bold">★ 28.11</span>
+                  </div>
+                </div>
+
+                <!-- MODE 2: AI FILTER -->
+                <div id="screen-aifilter" class="hidden w-full h-full relative">
+                  <img id="ai-preview-img" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=600&q=80" alt="AI Filter Preview" class="w-full h-full object-cover filter-anime transition-all duration-500" />
+                  <div class="absolute top-3 left-3 bg-black/60 backdrop-blur-md border border-amber-400/40 px-2.5 py-1 rounded-full flex items-center gap-1.5">
+                    <span class="text-xs">✨</span>
+                    <span id="ai-filter-label" class="text-[11px] font-bold text-amber-300">AI Anime Glow</span>
+                  </div>
+                  <!-- Sub-filter pills inside viewfinder -->
+                  <div class="absolute bottom-3 inset-x-3 flex items-center justify-center gap-1.5 bg-black/60 backdrop-blur-md p-1.5 rounded-2xl border border-white/10">
+                    <button type="button" onclick="setAiSubFilter('anime', 'AI Anime Glow', this)" class="ai-sub-btn px-2.5 py-1 rounded-xl text-[10px] font-bold bg-amber-400 text-black transition">Anime</button>
+                    <button type="button" onclick="setAiSubFilter('vintage', 'Retro Film 90s', this)" class="ai-sub-btn px-2.5 py-1 rounded-xl text-[10px] font-bold text-zinc-300 hover:text-white transition">Vintage</button>
+                    <button type="button" onclick="setAiSubFilter('glow', 'Golden Hour AI', this)" class="ai-sub-btn px-2.5 py-1 rounded-xl text-[10px] font-bold text-zinc-300 hover:text-white transition">Golden</button>
+                    <button type="button" onclick="setAiSubFilter('original', 'Cam Thường', this)" class="ai-sub-btn px-2.5 py-1 rounded-xl text-[10px] font-bold text-zinc-300 hover:text-white transition">Gốc</button>
+                  </div>
+                </div>
+
+                <!-- MODE 3: QUAY VIDEO 60S -->
+                <div id="screen-video60" class="hidden w-full h-full relative">
+                  <img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=600&q=80" alt="60s Video Preview" class="w-full h-full object-cover scale-105" />
+                  <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-black/40"></div>
+                  
+                  <!-- Recording Pill -->
+                  <div class="absolute top-3 left-1/2 -translate-x-1/2 bg-red-500/90 backdrop-blur-md px-3 py-1 rounded-full flex items-center gap-2 shadow-lg">
+                    <span class="w-2 h-2 rounded-full bg-white animate-ping"></span>
+                    <span id="video-timer-text" class="text-xs font-display font-extrabold text-white tracking-wider">00:42 / 01:00</span>
+                  </div>
+
+                  <!-- Caption Overlay -->
+                  <div class="absolute bottom-4 inset-x-4 text-center">
+                    <span class="inline-block bg-black/65 backdrop-blur-md text-white text-xs font-medium px-3.5 py-1.5 rounded-full border border-white/15">
+                      Quay video 60s siêu nét không giới hạn 🎥
+                    </span>
+                  </div>
+                </div>
+
+              </div>
+
+              <!-- Shutter & Controls Area -->
+              <div class="mt-4 flex flex-col items-center gap-3">
+                <div class="flex items-center justify-around w-full px-4">
+                  <div class="w-9 h-9 rounded-full bg-white/10 flex items-center justify-center text-zinc-300 text-sm">⚡</div>
+                  
+                  <!-- Shutter Ring with SVG Progress -->
+                  <div class="relative w-16 h-16 flex items-center justify-center">
+                    <svg class="w-16 h-16 -rotate-90" viewBox="0 0 64 64">
+                      <circle cx="32" cy="32" r="28" fill="none" stroke="rgba(255,255,255,0.15)" stroke-width="4" />
+                      <circle id="shutter-progress-ring" cx="32" cy="32" r="28" fill="none" stroke="#FFB800" stroke-width="4" stroke-dasharray="175.9" stroke-dashoffset="45" stroke-linecap="round" class="transition-all duration-300" />
+                    </svg>
+                    <div class="absolute w-11 h-11 rounded-full bg-white shadow-md"></div>
+                  </div>
+
+                  <div class="w-9 h-9 rounded-full bg-white/10 flex items-center justify-center text-zinc-300 text-sm">🔄</div>
+                </div>
+
+                <!-- Interactive Mode Switcher inside Phone -->
+                <div class="grid grid-cols-3 gap-1 w-full bg-white/5 p-1 rounded-2xl border border-white/10">
+                  <button type="button" onclick="switchPhoneMode('photobooth')" id="btn-mode-photobooth" class="mode-btn py-2 px-1.5 rounded-xl text-[11px] font-display font-bold bg-amber-400 text-black transition-all">
+                    Photobooth 4 ô
+                  </button>
+                  <button type="button" onclick="switchPhoneMode('aifilter')" id="btn-mode-aifilter" class="mode-btn py-2 px-1.5 rounded-xl text-[11px] font-display font-bold text-zinc-300 hover:text-white transition-all">
+                    AI Filter
+                  </button>
+                  <button type="button" onclick="switchPhoneMode('video60')" id="btn-mode-video60" class="mode-btn py-2 px-1.5 rounded-xl text-[11px] font-display font-bold text-zinc-300 hover:text-white transition-all">
+                    Quay Video 60s
+                  </button>
+                </div>
+              </div>
+
+            </div>
+          </div>
+          <p class="text-xs text-zinc-400 mt-4 flex items-center gap-1.5">
+            <span>👆 Bấm chọn 3 chế độ trên màn hình để trải nghiệm thử</span>
+          </p>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 3. FEATURE SHOWCASE (BENTO GRID LAYOUT) -->
+    <section id="tinh-nang" class="py-16 sm:py-24 px-4 sm:px-6 max-w-6xl mx-auto">
+      <div class="text-center max-w-2xl mx-auto mb-12 sm:mb-16 space-y-3">
+        <span class="text-amber-400 font-display font-bold text-xs sm:text-sm uppercase tracking-widest">Đặc quyền Locket Gold</span>
+        <h2 class="font-display font-extrabold text-2xl sm:text-4xl text-white">
+          Nâng tầm trải nghiệm Locket của bạn
+        </h2>
+        <p class="text-zinc-400 text-sm sm:text-base">
+          Mở khóa toàn bộ tính năng VIP bị giới hạn trên bản miễn phí chỉ sau 1 lần kích hoạt.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-5 sm:gap-6">
+        
+        <!-- Card 1: Photobooth (7 cols) -->
+        <div class="md:col-span-7 glass-card rounded-3xl p-6 sm:p-8 flex flex-col justify-between relative overflow-hidden group hover:border-amber-500/40 transition-all">
+          <div class="space-y-2.5 max-w-md z-10">
+            <div class="w-11 h-11 rounded-2xl bg-amber-500/15 border border-amber-500/30 flex items-center justify-center text-xl">
+              📸
+            </div>
+            <h3 class="font-display font-bold text-xl sm:text-2xl text-white">Chế độ Photobooth 4 ô cực xịn</h3>
+            <p class="text-zinc-400 text-sm leading-relaxed">
+              Chụp liên tiếp 4 khung hình tự động ghép thành dải ảnh Photobooth chuẩn trend Hàn Quốc &amp; Y2K. Tùy chọn viền film, viền pastel và tem ngày tháng.
+            </p>
+          </div>
+
+          <!-- Visual Preview Strip -->
+          <div class="mt-6 grid grid-cols-4 gap-2.5 bg-gradient-to-r from-amber-200/90 via-orange-100/90 to-amber-200/90 p-2.5 rounded-2xl shadow-lg group-hover:scale-[1.02] transition-transform">
+            <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=300&q=80" alt="Frame 1" class="aspect-square rounded-xl object-cover" />
+            <img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=300&q=80" alt="Frame 2" class="aspect-square rounded-xl object-cover" />
+            <img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=300&q=80" alt="Frame 3" class="aspect-square rounded-xl object-cover" />
+            <img src="https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?auto=format&fit=crop&w=300&q=80" alt="Frame 4" class="aspect-square rounded-xl object-cover" />
+          </div>
+        </div>
+
+        <!-- Card 2: AI Filters (5 cols) -->
+        <div class="md:col-span-5 glass-card rounded-3xl p-6 sm:p-8 flex flex-col justify-between relative overflow-hidden hover:border-amber-500/40 transition-all">
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between">
+              <div class="w-11 h-11 rounded-2xl bg-purple-500/15 border border-purple-500/30 flex items-center justify-center text-xl">
+                ✨
+              </div>
+              <button type="button" onclick="toggleBentoAiFilter()" id="bento-ai-toggle" class="text-xs font-bold px-3 py-1.5 rounded-full bg-amber-400 text-black hover:bg-amber-300 transition">
+                Bấm thử: AI ON ✨
+              </button>
+            </div>
+            <h3 class="font-display font-bold text-xl sm:text-2xl text-white">Bộ lọc AI Filters độc quyền</h3>
+            <p class="text-zinc-400 text-sm leading-relaxed">
+              Biến hóa ảnh selfie thành phong cách Anime, Film Vintage 90s, hoặc làm mịn da tự nhiên bằng AI chỉ với 1 chạm.
+            </p>
+          </div>
+
+          <div class="mt-6 relative h-44 rounded-2xl overflow-hidden border border-white/10">
+            <img id="bento-ai-img" src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=600&q=80" alt="AI Filter Demo" class="w-full h-full object-cover filter-anime transition-all duration-500" />
+            <span id="bento-ai-badge" class="absolute bottom-2.5 left-2.5 bg-black/70 backdrop-blur-md text-amber-300 text-xs font-bold px-3 py-1 rounded-full border border-amber-400/30">
+              Đang bật: AI Anime Glow
+            </span>
+          </div>
+        </div>
+
+        <!-- Card 3: 60s Video (5 cols) -->
+        <div class="md:col-span-5 glass-card rounded-3xl p-6 sm:p-8 flex flex-col justify-between hover:border-amber-500/40 transition-all">
+          <div class="space-y-2.5">
+            <div class="w-11 h-11 rounded-2xl bg-rose-500/15 border border-rose-500/30 flex items-center justify-center text-xl">
+              🎥
+            </div>
+            <h3 class="font-display font-bold text-xl sm:text-2xl text-white">Quay Video dài 60 giây</h3>
+            <p class="text-zinc-400 text-sm leading-relaxed">
+              Không còn bị cắt ngang sau vài giây ngắn ngủi! Thoải mái quay vlog mini, hát hò, chia sẻ trọn vẹn khoảnh khắc lên tới 60s.
+            </p>
+          </div>
+
+          <!-- Visual Timeline Comparison -->
+          <div class="mt-6 space-y-3 bg-black/40 p-4 rounded-2xl border border-white/5">
+            <div>
+              <div class="flex justify-between text-xs text-zinc-500 mb-1">
+                <span>Bản thường</span>
+                <span>Giới hạn ngắn</span>
+              </div>
+              <div class="w-full h-2.5 bg-zinc-800 rounded-full overflow-hidden">
+                <div class="w-1/5 h-full bg-zinc-600 rounded-full"></div>
+              </div>
+            </div>
+            <div>
+              <div class="flex justify-between text-xs font-bold text-amber-400 mb-1">
+                <span>Locket Gold 👑</span>
+                <span>Full 60 giây (Gấp 10 lần)</span>
+              </div>
+              <div class="w-full h-3 bg-zinc-800 rounded-full overflow-hidden">
+                <div class="w-full h-full gold-gradient-bg rounded-full"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 4: No Ads & Gold Badge + Unlimited Friends (7 cols) -->
+        <div class="md:col-span-7 glass-card rounded-3xl p-6 sm:p-8 flex flex-col justify-between hover:border-amber-500/40 transition-all">
+          <div class="space-y-2.5">
+            <div class="w-11 h-11 rounded-2xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-xl">
+              👑
+            </div>
+            <h3 class="font-display font-bold text-xl sm:text-2xl text-white">Icon Gold, Huy hiệu VIP &amp; Không quảng cáo</h3>
+            <p class="text-zinc-400 text-sm leading-relaxed">
+              Thay đổi biểu tượng ứng dụng Locket phiên bản Gold sang chảnh trên màn hình chính, hiển thị huy hiệu Gold nổi bật và loại bỏ 100% quảng cáo.
+            </p>
+          </div>
+
+          <div class="mt-6 grid grid-cols-3 gap-3">
+            <div class="bg-black/40 border border-amber-500/25 rounded-2xl p-3.5 text-center">
+              <div class="w-11 h-11 mx-auto rounded-2xl gold-gradient-bg flex items-center justify-center text-black font-display font-black text-lg shadow-md mb-2">
+                💛
+              </div>
+              <p class="text-xs font-bold text-white">App Icon Gold</p>
+              <p class="text-[11px] text-zinc-400 mt-0.5">Độc quyền</p>
+            </div>
+            <div class="bg-black/40 border border-white/10 rounded-2xl p-3.5 text-center">
+              <div class="w-11 h-11 mx-auto rounded-2xl bg-white/10 flex items-center justify-center text-amber-400 font-display font-black text-xl mb-2">
+                ∞
+              </div>
+              <p class="text-xs font-bold text-white">Kết bạn thả ga</p>
+              <p class="text-[11px] text-zinc-400 mt-0.5">Mở rộng danh sách</p>
+            </div>
+            <div class="bg-black/40 border border-white/10 rounded-2xl p-3.5 text-center">
+              <div class="w-11 h-11 mx-auto rounded-2xl bg-white/10 flex items-center justify-center text-emerald-400 font-display font-black text-lg mb-2">
+                🚫
+              </div>
+              <p class="text-xs font-bold text-white">Sạch quảng cáo</p>
+              <p class="text-[11px] text-zinc-400 mt-0.5">Mượt mà 100%</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 4. PRICING PACKAGES (3 CARDS - IDENTICAL BENEFITS) -->
+    <section id="bang-gia" class="py-16 sm:py-24 px-4 sm:px-6 max-w-6xl mx-auto">
+      <div class="text-center max-w-3xl mx-auto mb-8 space-y-3">
+        <span class="text-amber-400 font-display font-bold text-xs sm:text-sm uppercase tracking-widest">Bảng giá ưu đãi</span>
+        <h2 class="font-display font-extrabold text-2xl sm:text-4xl text-white">
+          Chọn thời hạn phù hợp với bạn
+        </h2>
+      </div>
+
+      <!-- Highlight Banner: Identical Benefits -->
+      <div class="max-w-3xl mx-auto mb-12 rounded-2xl bg-gradient-to-r from-amber-500/15 via-orange-500/20 to-amber-500/15 border border-amber-400/40 p-4 sm:p-5 text-center shadow-lg">
+        <p class="text-xs sm:text-sm md:text-base font-medium text-amber-100 leading-relaxed">
+          ✨ <strong class="text-amber-300">Cam kết đồng nhất quyền lợi:</strong> Tất cả các gói đều mở khóa <strong class="text-white underline decoration-amber-400">FULL 100% tính năng Locket Gold như nhau</strong> (Photobooth, AI Filters, Quay Video 60s, Không quảng cáo, Icon Gold) — chỉ khác thời hạn sử dụng!
+        </p>
+      </div>
+
+      <!-- 3 Pricing Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8 items-stretch">
+        
+        <!-- CARD 1: GÓI 1 THÁNG (20.000đ) -->
+        <div class="glass-card rounded-3xl p-6 sm:p-8 flex flex-col justify-between hover:border-white/25 transition-all">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-xs font-bold uppercase tracking-wider text-zinc-400 bg-white/5 px-3 py-1 rounded-full">Gói 1 Tháng</span>
+            </div>
+            <p class="text-sm text-zinc-400 mb-4">Dùng thử trải nghiệm</p>
+            <div class="flex items-baseline gap-1.5 mb-6">
+              <span class="font-display font-extrabold text-4xl sm:text-5xl text-white">20.000đ</span>
+              <span class="text-zinc-400 text-sm">/ 1 tháng</span>
+            </div>
+
+            <div class="h-px bg-white/10 w-full mb-6"></div>
+
+            <ul class="space-y-3.5 text-sm text-zinc-300 mb-8">
+              <li class="flex items-center gap-2.5">
+                <svg class="w-4 h-4 text-amber-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>
+                <span>Chế độ Photobooth 4 ô</span>
+              </li>
+              <li class="flex items-center gap-2.5">
+                <svg class="w-4 h-4 text-amber-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>
+                <span>Full bộ lọc AI Filters</span>
+              </li>
+              <li class="flex items-center gap-2.5">
+                <svg class="w-4 h-4 text-amber-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>
+                <span>Quay video dài 60 giây</span>
+              </li>
+              <li class="flex items-center gap-2.5">
+                <svg class="w-4 h-4 text-amber-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>
+                <span>Icon Gold &amp; Xóa quảng cáo</span>
+              </li>
+              <li class="flex items-center gap-2.5 font-semibold text-emerald-400">
+                <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                <span>Bảo hành 1 tháng</span>
+              </li>
+            </ul>
+          </div>
+
+          <button type="button" onclick="openZaloOrderView('Gói 1 Tháng', '20.000đ', 20000)" class="w-full py-3.5 px-6 rounded-2xl bg-white/10 hover:bg-white/20 text-white font-display font-bold text-sm transition-all">
+            Chọn gói này
+          </button>
+        </div>
+
+        <!-- CARD 2: GÓI 1 NĂM (70.000đ - HIGHLIGHTED BEST SELLER) -->
+        <div class="glass-card-gold rounded-3xl p-6 sm:p-8 flex flex-col justify-between relative md:-translate-y-2">
+          <!-- Best Seller Badge -->
+          <div class="absolute -top-3.5 left-1/2 -translate-x-1/2 gold-gradient-bg text-black font-display font-extrabold text-xs px-4 py-1 rounded-full shadow-lg whitespace-nowrap">
+            🔥 PHỔ BIẾN NHẤT
+          </div>
+
+          <div>
+            <div class="flex items-center justify-between mb-3 mt-1">
+              <span class="text-xs font-bold uppercase tracking-wider text-amber-300 bg-amber-500/15 border border-amber-400/30 px-3 py-1 rounded-full">Gói 1 Năm</span>
+              <span class="text-xs font-bold text-emerald-400 bg-emerald-500/15 px-2.5 py-1 rounded-full">Tiết kiệm 170k</span>
+            </div>
+            <p class="text-sm text-zinc-300 mb-4">Chỉ ~5.800đ / tháng — Siêu hời</p>
+            <div class="flex items-baseline gap-1.5 mb-6">
+              <span class="font-display font-extrabold text-4xl sm:text-5xl gold-gradient-text">70.000đ</span>
+              <span class="text-zinc-300 text-sm">/ 1 năm</span>
+            </div>
+
+            <div class="h-px bg-amber-500/20 w-full mb-6"></div>
+
+            <ul class="space-y-3.5 text-sm text-zinc-200 mb-8">
+              <li class="flex items-center gap-2.5">
+                <svg class="w-4 h-4 text-amber-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>
+                <span>Chế độ Photobooth 4 ô</span>
+              </li>
+              <li class="flex items-center gap-2.5">
+                <svg class="w-4 h-4 text-amber-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>
+                <span>Full bộ lọc AI Filters</span>
+              </li>
+              <li class="flex items-center gap-2.5">
+                <svg class="w-4 h-4 text-amber-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>
+                <span>Quay video dài 60 giây</span>
+              </li>
+              <li class="flex items-center gap-2.5">
+                <svg class="w-4 h-4 text-amber-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>
+                <span>Icon Gold &amp; Xóa quảng cáo</span>
+              </li>
+              <li class="flex items-center gap-2.5 font-semibold text-emerald-400">
+                <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                <span>Bảo hành 1 năm</span>
+              </li>
+            </ul>
+          </div>
+
+          <button type="button" onclick="openZaloOrderView('Gói 1 Năm', '70.000đ', 70000)" class="w-full py-4 px-6 rounded-2xl gold-gradient-bg text-black font-display font-extrabold text-sm sm:text-base gold-btn-glow">
+            Chọn gói này
+          </button>
+        </div>
+
+        <!-- CARD 3: GÓI VĨNH VIỄN (120.000đ - VIP) -->
+        <div class="glass-card rounded-3xl p-6 sm:p-8 flex flex-col justify-between border border-purple-500/30 hover:border-amber-400/50 transition-all relative">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-xs font-bold uppercase tracking-wider text-amber-300 bg-amber-500/10 border border-amber-500/25 px-3 py-1 rounded-full">Gói Vĩnh Viễn</span>
+              <span class="text-xs font-bold text-purple-300 bg-purple-500/20 border border-purple-500/30 px-2.5 py-1 rounded-full">👑 VIP</span>
+            </div>
+            <p class="text-sm text-zinc-400 mb-4">Thanh toán 1 lần — Dùng mãi mãi</p>
+            <div class="flex items-baseline gap-1.5 mb-6">
+              <span class="font-display font-extrabold text-4xl sm:text-5xl text-white">120.000đ</span>
+              <span class="text-zinc-400 text-sm">/ trọn đời</span>
+            </div>
+
+            <div class="h-px bg-white/10 w-full mb-6"></div>
+
+            <ul class="space-y-3.5 text-sm text-zinc-300 mb-8">
+              <li class="flex items-center gap-2.5">
+                <svg class="w-4 h-4 text-amber-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>
+                <span>Chế độ Photobooth 4 ô</span>
+              </li>
+              <li class="flex items-center gap-2.5">
+                <svg class="w-4 h-4 text-amber-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>
+                <span>Full bộ lọc AI Filters</span>
+              </li>
+              <li class="flex items-center gap-2.5">
+                <svg class="w-4 h-4 text-amber-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>
+                <span>Quay video dài 60 giây</span>
+              </li>
+              <li class="flex items-center gap-2.5">
+                <svg class="w-4 h-4 text-amber-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>
+                <span>Icon Gold &amp; Xóa quảng cáo</span>
+              </li>
+              <li class="flex items-center gap-2.5 font-semibold text-emerald-400">
+                <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                <span>Bảo hành trọn đời</span>
+              </li>
+            </ul>
+          </div>
+
+          <button type="button" onclick="openZaloOrderView('Gói Vĩnh Viễn', '120.000đ', 120000)" class="w-full py-3.5 px-6 rounded-2xl bg-gradient-to-r from-amber-500/20 to-orange-500/20 hover:from-amber-500/30 hover:to-orange-500/30 border border-amber-400/40 text-amber-300 font-display font-bold text-sm transition-all">
+            Chọn gói này
+          </button>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 6. TRUST & FAQ ACCORDION -->
+    <section id="hoi-dap" class="py-16 sm:py-24 px-4 sm:px-6 max-w-3xl mx-auto">
+      <div class="text-center mb-10 sm:mb-12 space-y-2.5">
+        <span class="text-amber-400 font-display font-bold text-xs sm:text-sm uppercase tracking-widest">Giải đáp thắc mắc</span>
+        <h2 class="font-display font-extrabold text-2xl sm:text-4xl text-white">Câu hỏi thường gặp</h2>
+      </div>
+
+      <div class="space-y-3.5">
+        <!-- FAQ 1 -->
+        <div class="glass-card rounded-2xl overflow-hidden">
+          <button type="button" onclick="toggleFaq(1)" class="w-full p-5 text-left flex items-center justify-between gap-4 font-display font-bold text-sm sm:text-base text-white">
+            <span>Có cần đưa mật khẩu tài khoản Locket không?</span>
+            <span id="faq-icon-1" class="text-amber-400 text-xl transition-transform duration-200">+</span>
+          </button>
+          <div id="faq-body-1" class="hidden px-5 pb-5 text-sm text-zinc-400 leading-relaxed border-t border-white/5 pt-3">
+            <strong class="text-emerald-400">Hoàn toàn KHÔNG!</strong> Bên mình chỉ cần bạn gửi <strong>link Locket cá nhân</strong> (dạng <code class="text-amber-300">locket.cam/username</code>) hoặc tên người dùng Locket để hệ thống kích hoạt trực tiếp từ xa. Bảo mật tài khoản tuyệt đối 100%.
+          </div>
+        </div>
+
+        <!-- FAQ 2 -->
+        <div class="glass-card rounded-2xl overflow-hidden">
+          <button type="button" onclick="toggleFaq(2)" class="w-full p-5 text-left flex items-center justify-between gap-4 font-display font-bold text-sm sm:text-base text-white">
+            <span>3 gói 20k, 70k, 120k có khác tính năng nhau không?</span>
+            <span id="faq-icon-2" class="text-amber-400 text-xl transition-transform duration-200">+</span>
+          </button>
+          <div id="faq-body-2" class="hidden px-5 pb-5 text-sm text-zinc-400 leading-relaxed border-t border-white/5 pt-3">
+            <strong class="text-amber-300">Không hề khác nhau!</strong> Cả 3 gói (20.000đ/tháng, 70.000đ/năm, và 120.000đ/vĩnh viễn) đều mở khóa <strong>full 100% tính năng Locket Gold giống hệt nhau</strong>: Photobooth 4 ô, AI Filters, quay video 60s, xóa quảng cáo và đổi Icon Gold. Bạn chỉ cần chọn thời hạn phù hợp túi tiền thôi nhé!
+          </div>
+        </div>
+
+        <!-- FAQ 3 -->
+        <div class="glass-card rounded-2xl overflow-hidden">
+          <button type="button" onclick="toggleFaq(3)" class="w-full p-5 text-left flex items-center justify-between gap-4 font-display font-bold text-sm sm:text-base text-white">
+            <span>Thời gian kích hoạt bao lâu sau khi thanh toán?</span>
+            <span id="faq-icon-3" class="text-amber-400 text-xl transition-transform duration-200">+</span>
+          </button>
+          <div id="faq-body-3" class="hidden px-5 pb-5 text-sm text-zinc-400 leading-relaxed border-t border-white/5 pt-3">
+            Siêu tốc chỉ từ <strong>2 – 5 phút</strong> sau khi hoàn tất thanh toán qua Zalo. Bạn chỉ cần thoát ứng dụng Locket ra vào lại là toàn bộ huy hiệu Gold và tính năng sẽ tự động hiển thị.
+          </div>
+        </div>
+
+        <!-- FAQ 4 -->
+        <div class="glass-card rounded-2xl overflow-hidden">
+          <button type="button" onclick="toggleFaq(4)" class="w-full p-5 text-left flex items-center justify-between gap-4 font-display font-bold text-sm sm:text-base text-white">
+            <span>Chính sách bảo hành như thế nào?</span>
+            <span id="faq-icon-4" class="text-amber-400 text-xl transition-transform duration-200">+</span>
+          </button>
+          <div id="faq-body-4" class="hidden px-5 pb-5 text-sm text-zinc-400 leading-relaxed border-t border-white/5 pt-3">
+            Bảo hành <strong>1 đổi 1 / kích hoạt lại miễn phí 100%</strong> trong suốt thời hạn gói bạn đã đăng ký (1 tháng, 1 năm hoặc trọn đời với gói Vĩnh Viễn) nếu có bất kỳ lỗi phát sinh nào từ hệ thống.
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="border-t border-white/10 py-10 px-4 sm:px-6 text-center text-xs sm:text-sm text-zinc-500">
+    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="flex items-center gap-2">
+        <span class="w-6 h-6 rounded-lg gold-gradient-bg inline-flex items-center justify-center text-black font-bold text-xs">💛</span>
+        <span class="font-display font-bold text-zinc-300">Locket Gold • Hoàng Anh</span>
+      </div>
+      <p>© 2026 Locket Gold — Sản xuất &amp; vận hành bởi Hoàng Anh. Bảo hành uy tín, hỗ trợ 24/7.</p>
+    </div>
+  </footer>
+
+  <!-- 7. FLOATING ZALO SUPPORT BUTTON -->
+  <button type="button" onclick="openZaloDirect(event, false)" aria-label="Hỗ trợ qua Zalo" class="fixed bottom-5 right-5 z-40 group flex items-center gap-2.5 bg-[#0068FF] hover:bg-[#0056D6] text-white px-4 py-3 rounded-full shadow-[0_10px_30px_rgba(0,104,255,0.45)] transition-all hover:scale-105">
+    <span class="relative flex h-3 w-3">
+      <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-white opacity-75"></span>
+      <span class="relative inline-flex rounded-full h-3 w-3 bg-emerald-300"></span>
+    </span>
+    <span class="font-display font-bold text-xs sm:text-sm">LH Zalo hỗ trợ</span>
+  </button>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toast-notification" class="fixed top-20 left-1/2 -translate-x-1/2 z-50 hidden items-center gap-2 bg-zinc-900 border border-amber-400/50 text-white px-4 py-2.5 rounded-full shadow-2xl text-xs sm:text-sm font-medium">
+    <span class="text-amber-400">✓</span>
+    <span id="toast-text">Đã sao chép!</span>
+  </div>
+
+  <!-- JAVASCRIPT LOGIC -->
+  <script>
+    // 1. Interactive Phone Mockup Switcher
+    let videoInterval = null;
+    let videoSeconds = 42;
+
+    function switchPhoneMode(mode) {
+      document.getElementById('screen-photobooth').classList.add('hidden');
+      document.getElementById('screen-aifilter').classList.add('hidden');
+      document.getElementById('screen-video60').classList.add('hidden');
+
+      document.querySelectorAll('.mode-btn').forEach(btn => {
+        btn.classList.remove('bg-amber-400', 'text-black');
+        btn.classList.add('text-zinc-300');
+      });
+
+      document.getElementById('screen-' + mode).classList.remove('hidden');
+      const activeBtn = document.getElementById('btn-mode-' + mode);
+      activeBtn.classList.add('bg-amber-400', 'text-black');
+      activeBtn.classList.remove('text-zinc-300');
+
+      const ring = document.getElementById('shutter-progress-ring');
+      if (mode === 'video60') {
+        startVideoTimer();
+      } else {
+        stopVideoTimer();
+        ring.style.strokeDashoffset = mode === 'photobooth' ? '45' : '0';
+      }
+    }
+
+    function startVideoTimer() {
+      stopVideoTimer();
+      const timerText = document.getElementById('video-timer-text');
+      const ring = document.getElementById('shutter-progress-ring');
+      const circumference = 175.9;
+
+      videoInterval = setInterval(() => {
+        videoSeconds++;
+        if (videoSeconds > 60) videoSeconds = 1;
+        const formatted = videoSeconds < 10 ? `00:0${videoSeconds} / 01:00` : (videoSeconds === 60 ? '01:00 / 01:00' : `00:${videoSeconds} / 01:00`);
+        timerText.textContent = formatted;
+
+        const offset = circumference - (videoSeconds / 60) * circumference;
+        ring.style.strokeDashoffset = offset;
+      }, 1000);
+    }
+
+    function stopVideoTimer() {
+      if (videoInterval) {
+        clearInterval(videoInterval);
+        videoInterval = null;
+      }
+    }
+
+    // 2. AI Sub-filter Switcher inside Phone Screen
+    function setAiSubFilter(filterClass, label, btnEl) {
+      const img = document.getElementById('ai-preview-img');
+      const labelEl = document.getElementById('ai-filter-label');
+      img.classList.remove('filter-original', 'filter-anime', 'filter-vintage', 'filter-glow');
+      img.classList.add('filter-' + filterClass);
+      labelEl.textContent = label;
+
+      document.querySelectorAll('.ai-sub-btn').forEach(b => {
+        b.classList.remove('bg-amber-400', 'text-black');
+        b.classList.add('text-zinc-300');
+      });
+      btnEl.classList.add('bg-amber-400', 'text-black');
+      btnEl.classList.remove('text-zinc-300');
+    }
+
+    // 3. Bento Card AI Filter Toggle
+    let bentoAiOn = true;
+    function toggleBentoAiFilter() {
+      bentoAiOn = !bentoAiOn;
+      const img = document.getElementById('bento-ai-img');
+      const badge = document.getElementById('bento-ai-badge');
+      const btn = document.getElementById('bento-ai-toggle');
+
+      if (bentoAiOn) {
+        img.classList.remove('filter-original');
+        img.classList.add('filter-anime');
+        badge.textContent = 'Đang bật: AI Anime Glow';
+        btn.textContent = 'Bấm thử: AI ON ✨';
+        btn.classList.add('bg-amber-400', 'text-black');
+        btn.classList.remove('bg-white/15', 'text-white');
+      } else {
+        img.classList.remove('filter-anime');
+        img.classList.add('filter-original');
+        badge.textContent = 'Ảnh gốc chưa bật filter';
+        btn.textContent = 'Bấm thử: AI OFF';
+        btn.classList.remove('bg-amber-400', 'text-black');
+        btn.classList.add('bg-white/15', 'text-white');
+      }
+    }
+
+    // 4. FAQ Accordion Logic
+    function toggleFaq(index) {
+      const body = document.getElementById('faq-body-' + index);
+      const icon = document.getElementById('faq-icon-' + index);
+      const isHidden = body.classList.contains('hidden');
+
+      if (isHidden) {
+        body.classList.remove('hidden');
+        icon.textContent = '−';
+      } else {
+        body.classList.add('hidden');
+        icon.textContent = '+';
+      }
+    }
+
+    // 5. Dedicated Zalo Contact View & Universal Zalo / Zalo Morphe Launcher
+    let currentPackage = { name: 'Gói 1 Năm', priceText: '70.000đ', amount: 70000 };
+    const ZALO_PHONE = '09649646714';
+    const ZALO_PHONE_URL = `https://zalo.me/${ZALO_PHONE}`;
+
+    function openZaloDirect(event, includeOrderCopy = false) {
+      if (event) event.preventDefault();
+
+      if (includeOrderCopy) {
+        copyText(buildZaloOrderMessage(), 'Đã copy đơn hàng & đang mở Zalo...');
+      } else {
+        showToast('Đang mở ứng dụng Zalo...');
+      }
+
+      const ua = navigator.userAgent || '';
+      const isAndroid = /Android/i.test(ua);
+      const isIOS = /iPhone|iPad|iPod/i.test(ua);
+
+      let didLeavePage = false;
+      const onVisibilityChange = () => {
+        if (document.hidden) didLeavePage = true;
+      };
+      document.addEventListener('visibilitychange', onVisibilityChange, { once: true });
+
+      // Universal Zalo deep link without hardcoded package name so both Zalo & Zalo Morphe respond
+      if (isAndroid) {
+        window.location.href = `intent://conversation?phone=${ZALO_PHONE}#Intent;scheme=zalo;action=android.intent.action.VIEW;end`;
+      } else if (isIOS) {
+        window.location.href = `zalo://conversation?phone=${ZALO_PHONE}`;
+      } else {
+        window.location.href = `zalo://conversation?phone=${ZALO_PHONE}`;
+      }
+
+      // Fallback to zalo.me if no Zalo/Zalo Morphe handler intercepted within 900ms
+      setTimeout(() => {
+        document.removeEventListener('visibilitychange', onVisibilityChange);
+        if (!didLeavePage && !document.hidden) {
+          window.open(ZALO_PHONE_URL, '_blank', 'noopener,noreferrer') || (window.location.href = ZALO_PHONE_URL);
+        }
+      }, 900);
+    }
+
+    function openZaloOrderView(pkgName, priceText, amount) {
+      currentPackage = { name: pkgName, priceText, amount };
+      document.getElementById('zalo-view-pkg-name').textContent = pkgName;
+      document.getElementById('zalo-view-pkg-price').textContent = priceText;
+
+      document.getElementById('main-storefront').classList.add('hidden');
+      const zaloView = document.getElementById('zalo-order-view');
+      zaloView.classList.remove('hidden');
+      zaloView.classList.add('flex');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function backToStorefront() {
+      const zaloView = document.getElementById('zalo-order-view');
+      zaloView.classList.add('hidden');
+      zaloView.classList.remove('flex');
+      document.getElementById('main-storefront').classList.remove('hidden');
+    }
+
+    function buildZaloOrderMessage() {
+      const locketVal = document.getElementById('zalo-view-locket-input')?.value.trim() || '';
+      const userPart = locketVal ? ` Link/Username Locket: ${locketVal}.` : '';
+      return `Chào Hoàng Anh, mình muốn nâng cấp Locket Gold ${currentPackage.name} (${currentPackage.priceText}) (Photobooth, AI Filter, Video 60s).${userPart}`;
+    }
+
+    function copyText(text, message) {
+      const tempInput = document.createElement('input');
+      tempInput.value = text;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      document.execCommand('copy');
+      document.body.removeChild(tempInput);
+      showToast(message);
+    }
+
+    function showToast(message) {
+      const toast = document.getElementById('toast-notification');
+      document.getElementById('toast-text').textContent = message;
+      toast.classList.remove('hidden');
+      toast.classList.add('flex');
+
+      setTimeout(() => {
+        toast.classList.add('hidden');
+        toast.classList.remove('flex');
+      }, 2400);
+    }
+  </script>
+</body>
+</html>
